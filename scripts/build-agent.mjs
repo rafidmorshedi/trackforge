@@ -1,0 +1,24 @@
+import {build} from 'vite';
+import {writeFile,readFile,cp,mkdir} from 'node:fs/promises';
+import JSZip from 'jszip';
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+await mkdir('dist/agent',{recursive:true});
+await cp('public/agent','dist/agent',{recursive:true});
+const bundle=async(entry,name)=>build({configFile:false,publicDir:false,build:{target:'es2022',lib:{entry,fileName:()=>name,formats:['es']},outDir:'dist/agent',emptyOutDir:false,minify:false,rolldownOptions:{output:{codeSplitting:false}}}});
+await bundle('src/agent-api.ts','engine.mjs');
+await bundle('src/agent-report.ts','report.mjs');
+const api=await import(pathToFileURL(resolve('dist/agent/engine.mjs')).href);
+const write=(name,data)=>writeFile('dist/agent/'+name,JSON.stringify(data,null,2)+'\n');
+const reportTool={name:'generate_design_report',description:'CLI or JavaScript only: produce a PDF for the current design, or the selected feasible optimum when objective is provided.',inputSchema:{type:'object',properties:{project:api.projectSchema,objective:{type:'string',enum:['capital','lifecycle']}},required:['project'],additionalProperties:false},output:'PDF file (not JSON)'};
+await write('tools.json',{version:api.version,transport:'local JavaScript execution; not an HTTP or MCP endpoint',tools:[...api.toolDefinitions,reportTool]});
+await write('project.schema.json',{$schema:'https://json-schema.org/draft/2020-12/schema',...api.projectSchema});
+await write('example-project.json',api.getExampleProject());
+await write('example-request.json',{project:api.getExampleProject(),objective:'capital'});
+const files=['engine.mjs','report.mjs','cli.mjs','tools.json','project.schema.json','example-project.json','example-request.json','README.md','LICENSE'];
+await write('manifest.json',{name:'TrackForge agent kit',version:api.version,execution:'local Node.js 22+ or browser ES modules; no remote execution',files:await Promise.all(files.map(async path=>{const b=await readFile('dist/agent/'+path);return {path,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex')}}))});
+
+const zip=new JSZip();
+for(const path of [...files,'manifest.json'])zip.file(path,await readFile('dist/agent/'+path));
+await writeFile('dist/agent/trackforge-agent-kit.zip',await zip.generateAsync({type:'nodebuffer',compression:'DEFLATE'}));

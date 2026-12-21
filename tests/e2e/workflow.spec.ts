@@ -1,0 +1,30 @@
+import {test,expect} from '@playwright/test';
+test('desktop workflow, worker and exports',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');
+ await expect(page.getByRole('heading',{name:'Traffic & loading'})).toBeVisible();
+ await page.getByLabel('Project name').fill('Test freight track');
+ await page.getByLabel('Axle load',{exact:true}).fill('24');
+ await page.getByRole('button',{name:'Continue'}).click();
+ await expect(page.getByRole('heading',{name:'Track components'})).toBeVisible();
+ await page.getByRole('button',{name:'Continue'}).click();
+ await expect(page.getByRole('heading',{name:'Ground & formation'})).toBeVisible();
+ await page.getByRole('button',{name:'Continue'}).click();
+ await expect(page.getByRole('heading',{name:'Criteria & costs'})).toBeVisible();
+ await page.getByRole('button',{name:'Continue'}).click();
+ await expect(page.getByRole('heading',{name:'Results & optimisation'})).toBeVisible();
+ await page.getByRole('button',{name:'Run optimisation'}).click();
+ await expect(page.getByText(/of .* within limits/)).toBeVisible({timeout:45000});
+ const pdf=page.waitForEvent('download');await page.getByRole('button',{name:'Download design report (PDF)'}).click();expect((await pdf).suggestedFilename()).toBe('trackforge-design-report.pdf');
+ const zip=page.waitForEvent('download');await page.getByRole('button',{name:'Download full design package (ZIP)'}).click();expect((await zip).suggestedFilename()).toBe('trackforge-design.zip');
+ const json=page.waitForEvent('download');await page.getByRole('button',{name:'Save editable project (JSON)'}).click();expect((await json).suggestedFilename()).toBe('trackforge-project.json');
+ await page.reload();await expect(page.getByLabel('Project name')).toHaveValue('Test freight track');expect(errors).toEqual([]);
+});
+test('mobile navigation does not create horizontal overflow',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/');
+ await expect(page.getByRole('heading',{name:'Traffic & loading'})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+ await page.getByLabel('Open navigation').click();await page.getByRole('button',{name:'Ground & formation Describe the supporting ground'}).click();
+ await expect(page.getByRole('heading',{name:'Ground & formation'})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

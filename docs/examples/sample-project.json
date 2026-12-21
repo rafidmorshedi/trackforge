@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "name": "Regional freight line",
+  "length": 1000,
+  "life": 30,
+  "currency": "AUD",
+  "gauge": 1500,
+  "traffic": [
+    {
+      "id": "freight",
+      "name": "Freight",
+      "axle": 22.5,
+      "annual": 10,
+      "growth": 0,
+      "speed": 80,
+      "impact": 1.4,
+      "offsets": "0, 1.8, 8.2, 10"
+    }
+  ],
+  "rails": [
+    {
+      "id": "60E1",
+      "name": "60E1 (UIC60)",
+      "mass": 60.21,
+      "I": 3038.3,
+      "Z": 333.6,
+      "E": 210000,
+      "price": 2.1,
+      "source": "EN 13674-1 profile data (nominal mass, Ix and head modulus; Z uses smaller head value). https://rails.arcelormittal.com/profiles/transport-rails/european-standards/ ; price and E are demonstration assumptions."
+    },
+    {
+      "id": "54E1",
+      "name": "54E1 (UIC54)",
+      "mass": 54.77,
+      "I": 2337.9,
+      "Z": 278.7,
+      "E": 210000,
+      "price": 2.1,
+      "source": "ArcelorMittal 54E1 drawing (nominal mass, Ix); head modulus derived from Ix and centroid distance 83.9 mm; price and E illustrative. https://projects.arcelormittal.com/cca/repo/FS/54E1_%28UIC54%29.pdf"
+    },
+    {
+      "id": "custom",
+      "name": "Custom light rail (example)",
+      "mass": 45,
+      "I": 1500,
+      "Z": 190,
+      "E": 210000,
+      "price": 2.1,
+      "source": "Demonstration assumption only; replace with supplier or project-verified data."
+    }
+  ],
+  "sleepers": [
+    {
+      "id": "concrete",
+      "name": "Concrete (example)",
+      "length": 2500,
+      "width": 250,
+      "height": 220,
+      "bearing": 0.8,
+      "seatCap": 33,
+      "centreCap": 25,
+      "price": 145,
+      "source": "Demonstration assumption only; replace with supplier or project-verified data."
+    },
+    {
+      "id": "timber",
+      "name": "Timber (example)",
+      "length": 2500,
+      "width": 230,
+      "height": 180,
+      "bearing": 0.8,
+      "seatCap": 24,
+      "centreCap": 18,
+      "price": 125,
+      "source": "Demonstration assumption only; replace with supplier or project-verified data."
+    }
+  ],
+  "design": {
+    "railId": "54E1",
+    "sleeperId": "concrete",
+    "spacing": 550,
+    "ballast": 250,
+    "capping": 100,
+    "fill": 0
+  },
+  "ground": {
+    "ballastE": 150,
+    "cappingE": 100,
+    "fillE": 70,
+    "ballastAngle": 35,
+    "cappingAngle": 30,
+    "fillAngle": 25,
+    "subgradeK": 35,
+    "padK": 120,
+    "subgradeLimit": 120,
+    "cappingLimit": 250,
+    "fillLimit": 180,
+    "layers": [],
+    "fixedModulus": false,
+    "trackModulus": 25
+  },
+  "criteria": {
+    "railStress": 160,
+    "deflection": 4,
+    "ballastPressure": 550,
+    "railSeat": 160,
+    "supportFactor": 1.15,
+    "minBallast": 200,
+    "minCapping": 100,
+    "minFill": 0,
+    "fatigue": false,
+    "fatigueStress": 120,
+    "fatigueCycles": 2000000,
+    "fatigueSlope": 3,
+    "cyclic": false,
+    "soilStrength": 180,
+    "soilA": 0.001,
+    "soilM": 2,
+    "soilB": 0.15,
+    "deviatorRatio": 0.5,
+    "activeDepth": 500,
+    "settlementLimit": 10
+  },
+  "costs": {
+    "ballast": 100,
+    "capping": 75,
+    "fill": 55,
+    "installation": 100,
+    "fastening": 50,
+    "formationWidth": 4.2,
+    "shoulder": 300,
+    "discount": 5,
+    "annualMaintenance": 7,
+    "trafficMaintenance": 0.3,
+    "renewalYear": 25,
+    "renewalFraction": 0.2
+  },
+  "search": {
+    "spacingMin": 550,
+    "spacingMax": 800,
+    "spacingStep": 50,
+    "ballastMin": 200,
+    "ballastMax": 450,
+    "ballastStep": 50,
+    "cappingMin": 100,
+    "cappingMax": 250,
+    "cappingStep": 50,
+    "fillMin": 0,
+    "fillMax": 500,
+    "fillStep": 100,
+    "maxCandidates": 100000
+  },
+  "notes": "Illustrative inputs only. All permissible limits, costs, sleeper capacities, ground parameters and dynamic factors require project-specific verification. No compliance certification."
+}

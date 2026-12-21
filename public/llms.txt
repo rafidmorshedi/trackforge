@@ -1,0 +1,7 @@
+# TrackForge
+> Static railway structural screening and track cost optimisation. Agents execute the shared engine locally; there is no hosted API.
+- [Agent instructions](AGENTS.md)
+- [Tool definitions](agent/tools.json)
+- [Project input schema](agent/project.schema.json)
+- [Executable kit](agent/README.md)
+- [Release manifest](agent/manifest.json)

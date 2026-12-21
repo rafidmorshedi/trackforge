@@ -1,0 +1,46 @@
+{
+  "name": "trackforge",
+  "version": "0.4.0",
+  "description": "Browser-only railway structural design and optimisation screening tool",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "predev": "node scripts/build-agent.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/build-agent.mjs",
+    "preview": "vite preview",
+    "test": "vitest run tests/engine.test.ts tests/agent.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@mantine/core": "^9.9.1",
+    "@mantine/hooks": "^9.9.1",
+    "@tabler/icons-react": "^3.59.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "jszip": "^3.10.2",
+    "katex": "^0.19.1",
+    "mathjax-full": "^3.2.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svgpath": "^2.7.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}
